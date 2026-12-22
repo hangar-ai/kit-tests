@@ -98,7 +98,7 @@ test("the module is WebAssembly built for Hangar: its exports, and no import but
 test("the module's source is in the repository: a crate on the SDK, a lock, a script, and the build ignored", () => {
   const cargo = read("native", "Cargo.toml");
   assert.match(cargo, /crate-type = \["cdylib", "rlib"\]/);
-  assert.match(cargo, /hangar-kit-sdk = \{ git = "https:\/\/github\.com\/hangar-ai\/hangar"/);
+  assert.match(cargo, /hangar-kit-sdk = \{ git = "https:\/\/github\.com\/hangar-ai\/kit-sdk", tag = "v[\d.]+" \}/);
   assert.ok(fs.existsSync(path.join(KIT, "native", "Cargo.lock")), "the lock pins the SDK's commit");
   assert.ok(fs.existsSync(path.join(KIT, "native", "src", "lib.rs")));
   assert.match(read("scripts", "build-native.sh"), /wasm32-unknown-unknown/);
